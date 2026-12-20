@@ -3,95 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Winter Car Camping Checklist</title>
-<meta name="description" content="A winter car camping packing checklist that saves your progress on your own device.">
-<meta name="theme-color" content="#0f2a3d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+<title>Disciples Winter Trip Checklist</title>
+<meta name="description" content="Disciples winter trip packing checklist. Your checkmarks save on your own device.">
+<meta name="theme-color" content="#0b2a4a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #eef4f8; --card: #ffffff; --ink: #14212b; --muted: #5d6f7c;
-    --line: #d9e3ea; --accent: #1f6fa3; --accent-soft: #e2eff8;
-    --done: #2e8b57; --warn-bg: #fff4e5; --warn-ink: #8a4b00;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0c1820; --card: #132430; --ink: #e6eef3; --muted: #93a7b5;
-      --line: #22394a; --accent: #5fb0e6; --accent-soft: #17344a;
-      --done: #5cc48a; --warn-bg: #3a2a12; --warn-ink: #ffcf8a;
-    }
+    --red: #c8102e; --red-dark: #9b0c23; --green: #1f7a4d; --green-dark: #155c39;
+    --gold: #f2c14e; --snow: #ffffff; --ink: #1d2a33; --muted: #5f6f7a; --line: #e6ecef;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--ink);
+    font: 16px/1.45 "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); min-height: 100vh;
+    background: radial-gradient(ellipse at top, #1b4f7a 0%, #0b2a4a 55%, #06182c 100%) fixed;
     padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px);
+    overflow-x: hidden;
   }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 28px 0 8px; }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .sub { color: var(--muted); margin: 0; }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .flake {
+    position: absolute; top: -2em; color: #fff; opacity: .85; user-select: none;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate(var(--drift, 20px), 110vh) rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
+  .wrap { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  header { text-align: center; padding: 30px 0 6px; color: #fff; }
+  .lights { font-size: 1.4rem; letter-spacing: .3em; margin-bottom: 4px; }
+  h1 {
+    font-family: "Mountains of Christmas", "Nunito", cursive; font-size: 2.5rem; line-height: 1.1;
+    margin: 0 0 8px; color: #fff; text-shadow: 0 2px 0 var(--red-dark), 0 0 18px rgba(242,193,78,.55);
+  }
+  .sub { color: #d7e6f2; margin: 0; font-size: .95rem; }
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 16px; margin: 14px 0;
+    background: var(--snow); border-radius: 18px; padding: 16px; margin: 16px 0;
+    border: 4px solid transparent;
+    background-image: linear-gradient(#fff, #fff),
+      repeating-linear-gradient(45deg, var(--red) 0 10px, #fff 10px 20px);
+    background-origin: border-box; background-clip: padding-box, border-box;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
   }
-  label.field { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
-  input[type=text], input[type=number] {
-    width: 100%; font: inherit; color: var(--ink); background: transparent;
-    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  label.field { display: block; font-size: .9rem; font-weight: 800; color: var(--green-dark); margin-bottom: 6px; }
+  input[type=text] {
+    width: 100%; font: inherit; color: var(--ink); background: #f7faf8;
+    border: 2px solid #d5e6dc; border-radius: 12px; padding: 10px 12px;
   }
-  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .progress { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; }
-  .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 0; background: var(--done); transition: width .25s; }
-  .ptext { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-top: 6px; }
-  .tip {
-    background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px;
-    padding: 12px 14px; font-size: .92rem; margin: 14px 0;
+  input[type=text]:focus { outline: none; border-color: var(--green); }
+  .progress {
+    position: sticky; top: 0; z-index: 5; padding: 10px 0;
+    background: linear-gradient(#0b2a4a 70%, rgba(11,42,74,0));
   }
-  .tip strong { display: block; margin-bottom: 2px; }
-  details.cat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 12px 0; }
+  .bar { height: 14px; background: rgba(255,255,255,.2); border-radius: 99px; overflow: hidden; border: 2px solid #fff; }
+  .bar > i {
+    display: block; height: 100%; width: 0; transition: width .3s;
+    background: repeating-linear-gradient(45deg, var(--red) 0 8px, #fff 8px 16px);
+  }
+  .ptext { display: flex; justify-content: space-between; font-size: .95rem; color: #fff; font-weight: 600; margin-top: 6px; }
+  details.cat {
+    background: #fff; border-radius: 18px; margin: 14px 0; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
   details.cat > summary {
     list-style: none; cursor: pointer; padding: 14px 16px; display: flex;
-    justify-content: space-between; align-items: center; font-weight: 650;
+    justify-content: space-between; align-items: center; font-weight: 800; font-size: 1.1rem;
+    color: #fff; background: var(--green);
   }
+  details.cat:nth-of-type(2) > summary { background: var(--red); }
+  details.cat:nth-of-type(3) > summary { background: var(--green-dark); }
   details.cat > summary::-webkit-details-marker { display: none; }
-  .count { font-weight: 500; font-size: .85rem; color: var(--muted); }
-  .count.full { color: var(--done); font-weight: 650; }
-  ul { list-style: none; margin: 0; padding: 0 8px 8px; }
-  li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 8px; border-top: 1px solid var(--line); }
+  .count { font-weight: 800; font-size: .85rem; background: rgba(255,255,255,.22); padding: 2px 10px; border-radius: 99px; }
+  .count.full { background: var(--gold); color: var(--ink); }
+  ul { list-style: none; margin: 0; padding: 4px 8px 8px; }
+  li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 8px; border-top: 1px dashed var(--line); }
+  li:first-child { border-top: 0; }
   li label { flex: 1; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; }
-  li input[type=checkbox] { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--done); flex: none; }
+  li input[type=checkbox] { width: 24px; height: 24px; margin: 0; accent-color: var(--green); flex: none; }
   li .note { display: block; font-size: .82rem; color: var(--muted); }
   li.checked .txt { text-decoration: line-through; color: var(--muted); }
-  li .del { border: 0; background: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 0 4px; }
-  .add { display: flex; gap: 8px; padding: 8px 16px 14px; }
+  li.checked .txt::after { content: " ✨"; }
+  li .del { border: 0; background: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; padding: 0 4px; }
+  .add { display: flex; gap: 8px; padding: 6px 16px 16px; }
   .add input { flex: 1; }
   .btn {
-    font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    border-radius: 10px; padding: 10px 14px; cursor: pointer;
+    font: inherit; font-weight: 800; border: 2px solid #fff; background: rgba(255,255,255,.12); color: #fff;
+    border-radius: 12px; padding: 10px 14px; cursor: pointer;
   }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  .add .btn { background: var(--green); border-color: var(--green); }
+  .btn.primary { background: var(--red); border-color: var(--red); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
   .toggle-line { display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); margin-top: 12px; }
+  .toggle-line input { accent-color: var(--green); }
+  .done-banner {
+    display: none; text-align: center; color: #fff; font-family: "Mountains of Christmas", cursive;
+    font-size: 1.8rem; margin: 10px 0; text-shadow: 0 0 14px rgba(242,193,78,.8);
+  }
+  .done-banner.show { display: block; }
   .toast {
-    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); transform: translateX(-50%);
-    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 99px;
+    position: fixed; z-index: 10; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); transform: translateX(-50%);
+    background: var(--red); color: #fff; padding: 10px 16px; border-radius: 99px; font-weight: 700;
     font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none;
   }
   .toast.show { opacity: 1; }
-  footer { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 24px; }
+  footer { color: #b9cde0; font-size: .8rem; text-align: center; margin-top: 18px; }
 </style>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <h1 id="title">🚗 Winter Car Camping Checklist</h1>
+    <div class="lights" aria-hidden="true">🎄❄️⛄❄️🎄</div>
+    <h1 id="title">Disciples Winter Trip Checklist</h1>
     <p class="sub" id="subtitle">Your checkmarks save on this device only, so everyone with the link gets their own list.</p>
   </header>
 
   <section class="card" aria-label="Personalize">
-    <label class="field" for="name">Your name</label>
+    <label class="field" for="name">🎅 Your name</label>
     <input type="text" id="name" placeholder="e.g. Sam" autocomplete="given-name" maxlength="40">
     <label class="toggle-line"><input type="checkbox" id="hideDone"> Hide packed items</label>
   </section>
@@ -101,22 +133,24 @@
     <div class="ptext"><span id="ptext">0 of 0 packed</span><span id="pct">0%</span></div>
   </div>
 
+  <div class="done-banner" id="doneBanner">🎉 All packed! Let's go! 🎉</div>
+
   <main id="list"></main>
 
   <div class="actions">
-    <button class="btn primary" id="share" type="button">Share this checklist</button>
+    <button class="btn primary" id="share" type="button">🎁 Share this checklist</button>
     <button class="btn" id="uncheck" type="button">Uncheck all</button>
     <button class="btn" id="reset" type="button">Start over</button>
   </div>
 
-  <footer>Saved in your browser. Nothing is sent anywhere.</footer>
+  <footer>Saved in your browser. Nothing is sent anywhere. ❄️</footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 (function () {
   var CATS = [
-    { id: "sleep", name: "Sleep", items: [
+    { id: "sleep", name: "🛏️ Sleep", items: [
       ["tent", "Tent or car sleeping setup"],
       ["bag", "Warm sleeping bag"],
       ["bag2", "Sleeping bag #2"],
@@ -125,7 +159,7 @@
       ["pad", "Sleeping pad / cot"],
       ["pillow", "Pillow"]
     ]},
-    { id: "clothing", name: "Clothing", items: [
+    { id: "clothing", name: "🧣 Clothing", items: [
       ["layers", "Warm layers"],
       ["jacket", "Warm jacket"],
       ["waterproof", "Waterproof layer"],
@@ -137,7 +171,7 @@
       ["shoes", "Spare shoes"],
       ["hatgloves", "Hat and gloves"]
     ]},
-    { id: "safety", name: "Safety", items: [
+    { id: "safety", name: "🔦 Safety", items: [
       ["headlamp", "Headlamp"],
       ["chains", "Carry chains", "If driving"]
     ]}
@@ -164,6 +198,22 @@
   var $ = function (id) { return document.getElementById(id); };
   var list = $("list");
 
+  // Falling snow
+  (function () {
+    var box = $("snow"), chars = ["❄", "❅", "❆", "•"];
+    for (var i = 0; i < 28; i++) {
+      var f = document.createElement("span");
+      f.className = "flake";
+      f.textContent = chars[i % chars.length];
+      f.style.left = (Math.random() * 100) + "vw";
+      f.style.fontSize = (8 + Math.random() * 14) + "px";
+      f.style.animationDuration = (8 + Math.random() * 10) + "s";
+      f.style.animationDelay = (-Math.random() * 18) + "s";
+      f.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      box.appendChild(f);
+    }
+  })();
+
   function visibleItems(cat) {
     var base = cat.items.map(function (it) {
       return { id: it[0], text: it[1], note: it[2], custom: false };
@@ -182,8 +232,8 @@
 
   function render() {
     var name = state.name.trim();
-    $("title").textContent = name ? "🚗 " + name + "'s Winter Car Camping List" : "🚗 Winter Car Camping Checklist";
-    document.title = name ? name + "'s Winter Car Camping List" : "Winter Car Camping Checklist";
+    $("title").textContent = name ? name + "'s Disciples Winter Trip Checklist" : "Disciples Winter Trip Checklist";
+    document.title = $("title").textContent;
 
     var total = 0, done = 0, html = "";
     CATS.forEach(function (cat) {
@@ -193,7 +243,7 @@
       var open = state.open[cat.id] !== false;
       html += '<details class="cat" data-cat="' + cat.id + '"' + (open ? " open" : "") + '>' +
         '<summary><span>' + esc(cat.name) + '</span><span class="count' + (c === items.length && items.length ? " full" : "") + '">' +
-        (c === items.length && items.length ? "✓ " : "") + c + "/" + items.length + '</span></summary><ul>';
+        (c === items.length && items.length ? "⭐ " : "") + c + "/" + items.length + '</span></summary><ul>';
       items.forEach(function (it) {
         var on = !!state.checked[it.id];
         if (on && state.hideDone) return;
@@ -212,11 +262,11 @@
 
     var pct = total ? Math.round(done / total * 100) : 0;
     $("barFill").style.width = pct + "%";
-    $("ptext").textContent = done + " of " + total + " packed" + (pct === 100 ? " — ready to go!" : "");
+    $("ptext").textContent = done + " of " + total + " packed";
     $("pct").textContent = pct + "%";
+    $("doneBanner").classList.toggle("show", pct === 100);
   }
 
-  // Inputs
   $("name").value = state.name;
   $("hideDone").checked = state.hideDone;
 
@@ -260,18 +310,18 @@
 
   $("share").addEventListener("click", function () {
     var url = location.href.split("#")[0].split("?")[0];
-    var data = { title: "Winter Car Camping Checklist", text: "Here's a winter car camping checklist. Your checkmarks save on your own phone:", url: url };
+    var data = { title: "Disciples Winter Trip Checklist", text: "Here's the Disciples winter trip checklist! Your checkmarks save on your own phone:", url: url };
     if (navigator.share) {
       navigator.share(data).catch(function () {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(function () { toast("Link copied"); }, function () { toast(url); });
+      navigator.clipboard.writeText(url).then(function () { toast("Link copied 🎁"); }, function () { toast(url); });
     } else { toast(url); }
   });
   $("uncheck").addEventListener("click", function () {
     state.checked = {}; save(); render(); toast("All items unchecked");
   });
   $("reset").addEventListener("click", function () {
-    if (!window.confirm("Clear your name, settings, custom items and checkmarks?")) return;
+    if (!window.confirm("Clear your name, custom items and checkmarks?")) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = load();
     $("name").value = ""; $("hideDone").checked = false;
