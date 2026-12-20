@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Winter Camping Checklist</title>
-<meta name="description" content="A winter camping packing checklist that saves your progress on your own device.">
+<title>Winter Car Camping Checklist</title>
+<meta name="description" content="A winter car camping packing checklist that saves your progress on your own device.">
 <meta name="theme-color" content="#0f2a3d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛺</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
 <style>
   :root {
     --bg: #eef4f8; --card: #ffffff; --ink: #14212b; --muted: #5d6f7c;
@@ -41,14 +41,6 @@
     border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
   }
   input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .row > div { flex: 1 1 160px; }
-  .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  .seg button {
-    flex: 1; font: inherit; border: 0; padding: 10px 8px; background: transparent;
-    color: var(--ink); cursor: pointer;
-  }
-  .seg button[aria-pressed=true] { background: var(--accent); color: #fff; font-weight: 600; }
   .progress { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; }
   .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
   .bar > i { display: block; height: 100%; width: 0; background: var(--done); transition: width .25s; }
@@ -94,29 +86,13 @@
 <body>
 <div class="wrap">
   <header>
-    <h1 id="title">⛺ Winter Camping Checklist</h1>
+    <h1 id="title">🚗 Winter Car Camping Checklist</h1>
     <p class="sub" id="subtitle">Your checkmarks save on this device only, so everyone with the link gets their own list.</p>
   </header>
 
   <section class="card" aria-label="Personalize">
-    <div class="row">
-      <div>
-        <label class="field" for="name">Your name</label>
-        <input type="text" id="name" placeholder="e.g. Sam" autocomplete="given-name" maxlength="40">
-      </div>
-      <div>
-        <label class="field" for="low">Expected low (°F)</label>
-        <input type="number" id="low" placeholder="e.g. 20" inputmode="numeric">
-      </div>
-    </div>
-    <div style="margin-top:12px">
-      <span class="field" style="display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px">Trip style</span>
-      <div class="seg" role="group" aria-label="Trip style">
-        <button type="button" data-mode="car">🚗 Car camping</button>
-        <button type="button" data-mode="pack">🎒 Backpacking</button>
-      </div>
-    </div>
-    <label class="toggle-line"><input type="checkbox" id="snow"> Expecting snow on the ground</label>
+    <label class="field" for="name">Your name</label>
+    <input type="text" id="name" placeholder="e.g. Sam" autocomplete="given-name" maxlength="40">
     <label class="toggle-line"><input type="checkbox" id="hideDone"> Hide packed items</label>
   </section>
 
@@ -124,8 +100,6 @@
     <div class="bar"><i id="barFill"></i></div>
     <div class="ptext"><span id="ptext">0 of 0 packed</span><span id="pct">0%</span></div>
   </div>
-
-  <div id="bagTip" class="tip" hidden></div>
 
   <main id="list"></main>
 
@@ -146,74 +120,39 @@
 
 <script>
 (function () {
-  // modes: "both" | "car" | "pack"; snow: true means only when snow is expected
   var CATS = [
-    { id: "shelter", name: "Shelter & sleep", items: [
-      ["tent", "4-season or sturdy 3-season tent"],
-      ["stakes", "Snow or sand stakes", "Regular stakes won't hold in snow", "both", true],
-      ["bag", "Sleeping bag rated below your low", null],
-      ["pads", "Two pads: closed-cell foam under an inflatable", "Aim for a combined R-value of 5 or more"],
-      ["liner", "Sleeping bag liner"],
-      ["pillow", "Pillow or stuff sack filled with clothes"],
-      ["footprint", "Ground tarp or footprint"],
-      ["blankets", "Extra blankets for the car or tent", null, "car"],
-      ["cot", "Cot or thick camp mattress", null, "car"]
+    { id: "sleep", name: "Sleep", items: [
+      ["tent", "Tent or car sleeping setup"],
+      ["bag", "Warm sleeping bag", "Rated 10–15°F below the expected low"],
+      ["pad", "Sleeping pad"],
+      ["pillow", "Pillow"],
+      ["blankets", "Extra blankets"]
     ]},
-    { id: "clothing", name: "Clothing (layers, no cotton)", items: [
-      ["base", "Base layers: merino or synthetic top and bottom"],
-      ["fleece", "Fleece mid layer"],
+    { id: "clothing", name: "Clothing", items: [
+      ["base", "Warm base layers (no cotton)"],
       ["puffy", "Puffy jacket"],
       ["shell", "Waterproof jacket and pants"],
-      ["boots", "Insulated waterproof boots"],
-      ["gaiters", "Gaiters", null, "both", true],
-      ["booties", "Camp booties"],
-      ["socks", "Wool hiking socks"],
-      ["sleepsocks", "Dry socks kept only for sleeping"],
-      ["hat", "Warm hat"],
-      ["buff", "Buff or balaclava"],
-      ["gloves", "Liner gloves plus mittens"],
-      ["glasses", "Sunglasses or goggles", "Snow glare is intense"],
-      ["spareclothes", "Full change of spare clothes", null, "car"]
+      ["boots", "Insulated boots"],
+      ["socks", "Wool socks, plus a dry pair for sleeping"],
+      ["hatgloves", "Warm hat and gloves"]
     ]},
-    { id: "kitchen", name: "Kitchen & water", items: [
-      ["stove", "Cold-weather stove", "Canister stoves: use winter-blend fuel and keep the canister warm in your jacket"],
-      ["fuel", "Extra fuel", "Melting snow uses a lot"],
-      ["pot", "Pot, mug and utensils"],
-      ["bottles", "Insulated water bottles", "Store them upside down so lids don't freeze"],
-      ["thermos", "Thermos for hot drinks"],
-      ["food", "High-calorie food and easy hot meals"],
-      ["fire", "Lighter plus waterproof matches"],
-      ["filter", "Water treatment that won't freeze", "Keep filters warm or bring tablets", "pack"],
-      ["cooler", "Cooler and camp table", null, "car"],
-      ["jug", "Large water jug, kept from freezing", null, "car"]
+    { id: "kitchen", name: "Kitchen", items: [
+      ["stove", "Stove and fuel"],
+      ["lighter", "Lighter"],
+      ["pot", "Pot and utensils"],
+      ["water", "Water"],
+      ["food", "Food and snacks"]
     ]},
-    { id: "safety", name: "Safety & navigation", items: [
-      ["headlamp", "Headlamp with lithium batteries"],
-      ["spares", "Spare batteries kept warm"],
-      ["nav", "Map, compass and charged phone or GPS", "Keep electronics in an inside pocket"],
-      ["power", "Power bank"],
+    { id: "safety", name: "Safety", items: [
+      ["headlamp", "Headlamp"],
       ["firstaid", "First aid kit"],
-      ["warmers", "Chemical hand and toe warmers"],
-      ["bivy", "Emergency bivy or space blanket"],
-      ["shovel", "Snow shovel", null, "both", true],
-      ["traction", "Microspikes or snowshoes", null, "both", true],
-      ["avy", "Checked forecast and avalanche conditions", null, "both", true],
-      ["plan", "Told someone the plan and return time"],
-      ["chains", "Tire chains and car emergency kit", null, "car"],
-      ["satcom", "Satellite messenger or PLB", "Cell service is spotty in winter backcountry", "pack"]
-    ]},
-    { id: "comfort", name: "Camp comfort", items: [
-      ["hotbottle", "Bottle of hot water for your sleeping bag"],
-      ["peebottle", "Pee bottle for the night"],
-      ["broom", "Small brush for snow", null, "both", true],
-      ["sitpad", "Foam sit pad"],
-      ["sun", "Sunscreen and SPF lip balm"],
-      ["chair", "Insulated camp chair", null, "car"],
-      ["lantern", "Lantern", null, "car"]
+      ["warmers", "Hand warmers"],
+      ["power", "Phone charger or power bank"],
+      ["chains", "Tire chains"]
     ]}
   ];
 
-  var KEY = "winterChecklist.v1";
+  var KEY = "winterCarChecklist.v1";
   var state = load();
 
   function load() {
@@ -221,9 +160,6 @@
     try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     s = s || {};
     s.name = s.name || "";
-    s.low = s.low == null ? "" : s.low;
-    s.mode = s.mode || "pack";
-    s.snow = s.snow !== false;
     s.hideDone = !!s.hideDone;
     s.checked = s.checked || {};
     s.custom = s.custom || {};
@@ -238,26 +174,13 @@
   var list = $("list");
 
   function visibleItems(cat) {
-    var base = cat.items.filter(function (it) {
-      var mode = it[3] || "both", snowOnly = it[4];
-      if (mode !== "both" && mode !== state.mode) return false;
-      if (snowOnly && !state.snow) return false;
-      return true;
-    }).map(function (it) {
-      var note = it[2];
-      if (it[0] === "bag") note = bagNote();
-      return { id: it[0], text: it[1], note: note, custom: false };
+    var base = cat.items.map(function (it) {
+      return { id: it[0], text: it[1], note: it[2], custom: false };
     });
     var custom = (state.custom[cat.id] || []).map(function (c) {
       return { id: c.id, text: c.text, custom: true };
     });
     return base.concat(custom);
-  }
-
-  function bagNote() {
-    var low = parseFloat(state.low);
-    if (isNaN(low)) return "Pick a bag rated 10–15°F below the expected low";
-    return "For a low of " + low + "°F, look for a bag rated about " + (low - 15) + "°F to " + (low - 10) + "°F";
   }
 
   function esc(s) {
@@ -268,18 +191,8 @@
 
   function render() {
     var name = state.name.trim();
-    $("title").textContent = name ? "⛺ " + name + "'s Winter Camping List" : "⛺ Winter Camping Checklist";
-    document.title = name ? name + "'s Winter Camping List" : "Winter Camping Checklist";
-
-    document.querySelectorAll(".seg button").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.dataset.mode === state.mode ? "true" : "false");
-    });
-
-    var low = parseFloat(state.low), tip = $("bagTip");
-    if (!isNaN(low) && low <= 10) {
-      tip.hidden = false;
-      tip.innerHTML = "<strong>Below 10°F is serious cold</strong>Bring a backup way to start your stove, eat a fatty snack before bed, and plan a bail-out route.";
-    } else { tip.hidden = true; }
+    $("title").textContent = name ? "🚗 " + name + "'s Winter Car Camping List" : "🚗 Winter Car Camping Checklist";
+    document.title = name ? name + "'s Winter Car Camping List" : "Winter Car Camping Checklist";
 
     var total = 0, done = 0, html = "";
     CATS.forEach(function (cat) {
@@ -314,17 +227,10 @@
 
   // Inputs
   $("name").value = state.name;
-  $("low").value = state.low;
-  $("snow").checked = state.snow;
   $("hideDone").checked = state.hideDone;
 
   $("name").addEventListener("input", function (e) { state.name = e.target.value; save(); render(); });
-  $("low").addEventListener("input", function (e) { state.low = e.target.value; save(); render(); });
-  $("snow").addEventListener("change", function (e) { state.snow = e.target.checked; save(); render(); });
   $("hideDone").addEventListener("change", function (e) { state.hideDone = e.target.checked; save(); render(); });
-  document.querySelectorAll(".seg button").forEach(function (b) {
-    b.addEventListener("click", function () { state.mode = b.dataset.mode; save(); render(); });
-  });
 
   list.addEventListener("change", function (e) {
     var id = e.target.dataset && e.target.dataset.id;
@@ -363,7 +269,7 @@
 
   $("share").addEventListener("click", function () {
     var url = location.href.split("#")[0].split("?")[0];
-    var data = { title: "Winter Camping Checklist", text: "Here's a winter camping checklist. Your checkmarks save on your own phone:", url: url };
+    var data = { title: "Winter Car Camping Checklist", text: "Here's a winter car camping checklist. Your checkmarks save on your own phone:", url: url };
     if (navigator.share) {
       navigator.share(data).catch(function () {});
     } else if (navigator.clipboard) {
@@ -377,7 +283,7 @@
     if (!window.confirm("Clear your name, settings, custom items and checkmarks?")) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = load();
-    $("name").value = ""; $("low").value = ""; $("snow").checked = state.snow; $("hideDone").checked = false;
+    $("name").value = ""; $("hideDone").checked = false;
     render(); toast("Started over");
   });
 
