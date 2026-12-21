@@ -76,6 +76,7 @@
   }
   details.cat:nth-of-type(2) > summary { background: var(--red); }
   details.cat:nth-of-type(3) > summary { background: var(--green-dark); }
+  details.cat:nth-of-type(4) > summary { background: var(--red-dark); }
   details.cat > summary::-webkit-details-marker { display: none; }
   .count { font-weight: 800; font-size: .85rem; background: rgba(255,255,255,.22); padding: 2px 10px; border-radius: 99px; }
   .count.full { background: var(--gold); color: var(--ink); }
@@ -169,8 +170,11 @@
       ["pants", "Pants"],
       ["underwear", "Underwear"],
       ["shoes", "Spare shoes"],
-      ["hatgloves", "Hat and gloves"],
-      ["towel", "Towel"]
+      ["hatgloves", "Hat and gloves"]
+    ]},
+    { id: "extras", name: "🎒 Extras", items: [
+      ["towel", "Towel"],
+      ["waterbottle", "Water bottle"]
     ]},
     { id: "safety", name: "🔦 Safety", items: [
       ["headlamp", "Headlamp"],
